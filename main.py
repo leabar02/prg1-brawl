@@ -1,73 +1,83 @@
 import random
 
-print("You are walking down the streets and suddenly you feel your heart pounding faster and faster. something is wrong but you don't know what then you feel it something is inside you.")
-print("You remember you had that one spell that lets you go into your own body. You cast it and suddenly you are standing by your heart, it feels giant now that you are much smaller.")
-print("Then you hear something, it sounds like something straight out of a horror movie. The thing that appears after that is a nightmare for the eyes, it has hairy legs and looks like a ball. ")
-print("You now know what it is. It is a virus!")
+name = input("Enter your name:")
 
-du_hp = 500
-virus_hp = 1000
+print("Hello, " + name + "! Welcome to the brawl arena!")
+print("You have to fight against one opponent today to prove the king you are still worthy of being his champion.")
+print("Lets beginn.")
 
-while du_hp > 0 and virus_hp > 0:
-    du_spell = random.randint(5, 10)
-    virus_spit = random.randint(15, 20)
-    du_hp -= virus_spit
-    virus_hp -= du_spell
-    du_spell_crit = random.random() * 0.5
-    du_spell += du_spell_crit
-    virus_hp -= du_spell_crit + du_spell
-    print(f"Du: {max(0, du_hp)} HP  Fiende: {max(0, virus_hp)} HP")
-    
-while True:
-    print("/n1. spell 1; kingslayer: wield the spear that deafeted the the devil and throw it, dealing 20% more dmg")
-    print("2. spell 2; Avenging execution: dash with the speed of light, granting you + 20 dmg")
-    print("3. spell 3: Order revolution: Buff all your stats by 15%, for 3 turns")
-    print("4. spell 4: Qongueror: stunn the virus for 1 turn and dealing 5% more dmg")
-    choice = input("Choose your spell:")
+hp = 100
+opponent_hp = 100
 
-    if choice == "1":
-        print("Kingslayer is unleashed!")
-        virus_hp -= du_spell * 1.2
-    elif choice == "2":
-        print("Avenging execution is unleashed!")
-        du_spell *= 1.2 
-    elif choice == "3":
-        print("Order revolution is activated!")
-        spell_buff = 1.15
-        du_spell *= spell_buff
-    elif choice == "4":
-        print("Conqueror is activated!")
-        virus_hp -= du_spell *1.05
+round_1 = 1
+
+while hp > 0 and opponent_hp > 0:
+    print("fight!")
+    if opponent_hp < 0 or hp < 0:
+                break
+    round_1 += 1
+    punch = random.randint(3, 11)
+    opponent_punch = random.randint(3, 11)
+    opponent_hp -= punch
+    hp -= opponent_punch
+    print(f"You have {hp} hp left")
+    print(f"Your opponent has {opponent_hp} hp left")
+    if round_1 == 2:
+        print("The Next round starts soon.")
+        break
     else:
-        print("No spell was chosen, please choose a spell to continue fighting.") 
-        break   
+        continue
+
+   
+while True and round_1 == 2 and hp > 0 and opponent_hp > 0:
+    print("next round.")
+    print(f"{name} has {round_1} rounds left")
+
+    while round_1 < 10:
+            print("/n1. super punch")
+            print("2. super kick ")
+            print("3. star destroyer")
+            
+            Choice = input("Choose your attack: ")
+            
+            if Choice == "1":
+                 punch = random.randint(5, 15)
+            elif Choice == "2":
+                 punch = random.randint(6, 12)
+            elif Choice == "3":
+                 punch = random.randint(7, 10) 
+            else:
+                 print("Invalid choice. please choose again.")
+
+            if Choice in ["1", "2", "3"]:
+                 opponent_punch = random.randint(3, 11)
+                 punch = random.randint(3, 11)
+                 opponent_hp -= punch
+                 hp -= opponent_punch
+                 print(f"You have {hp} hp left")
+                 print(f"Your opponent has {opponent_hp} hp left")
+
+                 if opponent_hp < 0 or hp < 0:
+                        break
+            for round_1 in range(2, 14):
+                    print(f"Round {round_1} begins!")
+                    punch = random.randint(3, 11)
+                    opponent_punch = random.randint(3, 11)
+                    opponent_hp -= punch
+                    hp -= opponent_punch
+                    print(f"You have {hp} hp left")
+                    print(f"Your opponent has {opponent_hp} hp left")
+
 
         
 
-   
-    if du_hp <= 0:
-        du_hp += 250
-        print("You are dead, but your will to live is to strong. You are granted a second chance ant life.")
-    elif virus_hp == 100:
-        print("You win, and Virus does suicide.")
-        break
-    elif virus_hp < 100:
-        virus_hp += du_spell
-        print("The virus is nearing its end.")
+    if hp <= 0 and opponent_hp > 0:
+        print("You have lost the fight. And the king beheads you. ")
+    elif opponent_hp <= 0 and hp > 0:
+        print("You have won the fight. The king rewards you with a new house.")
+    elif hp <= 0 and opponent_hp <= 0:
+        print("The fight ended in a draw. The king is disspleased and orders you to be executed.")
+    elif hp == 0 or opponent_hp == 0:
+        print("The fight has ended.")
     else:
-        print("continue fighting")
-
-
-      
-
-
-    
-
-
-
-
-
-
-
-
-
+        print("continue fighting to the end.")
