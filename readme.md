@@ -112,28 +112,33 @@ gjorde.
 
 ## Vad programmet gör
 
-Två meningar.
+Du och din motståndare måste slåss mot varandra. Ni förlorar HP, och när en av era hp:n nått 0, vinner den andra spelaren.
 
 ## Mönster jag använde
 
-Ett mönster från Mönsterkortet per rad, och raden eller variabeln där det sitter.
+Villkor, kombinations villkor.
+Inläsaren.
+TILLS mönstret.
+Meny mönstret.
+Den eviga loopen.
+räknaren.
 
 ## Mina egna idéer
 
-Vilka kort hittade du på själv, och varför just de?
+Jag kom på en liten story och jag gjorde 3 olika attacker med olika mycket skada.
 
 ## AI jag använde
 
-Prompten, vad du fick och vad du ändrade. Använde du ingen AI, skriv det.
+Jag använde Chatgpt för att förstå vad som var fel med mina loopar. Sedan to jag också hjälp av mina föräldrar nu i slutet.
 
 ## Det som var svårast
 
-Vilket kort tog längst tid, och hur löste du det?
+Det jag tyckte var svårast var att HP:n inte skulle gå under 0, men jag fick hjälp av pappa med det och lärde mig lite om (min, minimum).
 
 ## Om jag hade mer tid
 
-Minst en sak du skulle vilja förbättra.
+Jag skulle vilja göra fler fights och göra så att man kan får upgrades.
 
 ## Varför `while` och inte `for` i kampen?
 
-Vad är det i _problemet_, inte i koden, som avgör valet?
+Eftersom jag inte vet exakt hur länge brawlen kommer ta tar jag while loopen som fortsätter tills kraven på den blir fel.
