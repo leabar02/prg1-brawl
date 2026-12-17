@@ -7,7 +7,7 @@ print("You have to fight against one opponent today to prove the king you are st
 print("Let's beginn.")
 
 hp = 100
-opponent_hp = 100
+opponent_hp = 120
 round = 1
 
 print(f"You have {hp} hp left")
@@ -38,7 +38,7 @@ while hp > 0 and opponent_hp > 0:
     print(f"You dealt {punch} damage to your opponent.")
 
     if opponent_hp > 0:
-        opponent_punch = random.randint(3, 11)
+        opponent_punch = random.randint(3, 13)
         opponent_punch = min(opponent_punch, hp)
         hp -= opponent_punch
         print(f"Your opponent dealt {opponent_punch} damage to you.")
